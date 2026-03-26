@@ -1,27 +1,29 @@
 import re
 import json
 
-# ده جزء من كود ملف مصر اللي إنت جبته من GitHub
+# GitHub: This is part of the original source code for Egyptian holidays
+# from which we need to extract localized names.
 egypt_code = """
-    self._add_christmas_day(tr("عيد الميلاد المجيد"))
-    self._add_holiday_jan_25(tr("ثورة ٢٥ يناير وعيد الشرطة"))
-    self._add_holiday_apr_25(tr("عيد تحرير سيناء"))
-    self._add_easter_monday(tr("عيد شم النسيم"))
-    name = tr("عيد الفطر المبارك")
+        self.add_christmas_day(tr("عيد الميلاد المجيد"))
+        self.add_holiday_jan_25(tr("ثورة ٢٥ يناير وعيد الشرطة"))
+        self.add_holiday_apr_25(tr("عيد تحرير سيناء"))
+        self.add_easter_monday(tr("عيد شم النسيم"))
+        name = tr("عيد الفطر المبارك")
 """
 
 def start_extracting():
-    # دي الأداة اللي بتصطاد الكلام العربي من وسط الكود
-    pattern = r'tr\("(.+?)"\)'
+    # Regex tool to find all Arabic text enclosed in tr("...")
+    pattern = r'tr\("(.*?)"\)'
     matches = re.findall(pattern, egypt_code)
-    
-    # تحويل اللي اصطدناه لملف JSON منظم
-    # عشان نوري المينتور إننا نقدر نفصل اللغة عن الكود
+
+    # Save organized JSON to separate language data from code
+    # to show the mentor our automated localization approach.
     with open('ar_EG.json', 'w', encoding='utf-8') as f:
         json.dump(matches, f, ensure_ascii=False, indent=4)
-    
-    print("✅ ممتاز يا محمد! السكريبت اشتغل.")
-    print("نتائج الاستخراج:", matches)
+
+    # Success output message
+    print("Success! The extraction script is done.")
+    print("Extraction results:", matches)
 
 if __name__ == "__main__":
     start_extracting()
